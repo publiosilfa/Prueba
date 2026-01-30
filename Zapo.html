@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>ZAPO – Calculadora Simple</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: #111;
+    color: #fff;
+  }
+  button {
+    font-size: 18px;
+    padding: 10px 20px;
+    margin: 15px;
+    cursor: pointer;
+  }
+  .dados {
+    font-size: 40px;
+    margin: 20px;
+  }
+  .resultado {
+    font-size: 22px;
+    margin-top: 15px;
+  }
+</style>
+</head>
+<body>
+
+<h1>🎲 ZAPO</h1>
+<p>Calculadora simple</p>
+
+<button onclick="lanzar()">Lanzar dados</button>
+
+<div class="dados" id="dados"></div>
+<div class="resultado" id="resultado"></div>
+
+<script>
+function lanzar() {
+  let dados = [];
+  for (let i = 0; i < 6; i++) {
+    dados.push(Math.floor(Math.random() * 6) + 1);
+  }
+
+  document.getElementById("dados").innerText = dados.join("  ");
+
+  let puntos = calcularPuntos(dados);
+  document.getElementById("resultado").innerText =
+    puntos > 0 ? "Puntos: " + puntos : "💀 ZAPO (0 puntos)";
+}
+
+function calcularPuntos(dados) {
+  let conteo = {};
+  dados.forEach(d => conteo[d] = (conteo[d] || 0) + 1);
+
+  let puntos = 0;
+
+  // Escalera
+  if ([1,2,3,4,5,6].every(n => conteo[n] === 1)) return 1500;
+
+  // Tríos o más
+  for (let d in conteo) {
+    if (conteo[d] >= 3) {
+      if (d == 1) puntos += 1000;
+      else puntos += d * 100;
+      conteo[d] -= 3;
+    }
+  }
+
+  // 1 y 5 individuales
+  puntos += (conteo[1] || 0) * 100;
+  puntos += (conteo[5] || 0) * 50;
+
+  return puntos;
+}
+</script>
+
+</body>
+</html>
